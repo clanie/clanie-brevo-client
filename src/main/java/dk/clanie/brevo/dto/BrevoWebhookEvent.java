@@ -19,6 +19,7 @@ package dk.clanie.brevo.dto;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -39,9 +40,9 @@ import lombok.NoArgsConstructor;
  *   <li>{@code soft_bounce}   — temporary delivery failure</li>
  *   <li>{@code hard_bounce}   — permanent delivery failure</li>
  *   <li>{@code opened}        — recipient opened the message (may repeat)</li>
- *   <li>{@code first_opening} — first open of this message</li>
- *   <li>{@code unique_opened} — de-duplicated open event</li>
- *   <li>{@code loaded_by_proxy} — opened via a privacy proxy (e.g. Apple MPP)</li>
+ *   <li>{@code unique_opened} — first open of this message</li>
+ *   <li>{@code proxy_open}    — opened via a privacy proxy (e.g. Apple MPP); not a reliable sign that the recipient read it</li>
+ *   <li>{@code unique_proxy_open} — first proxy-based open of this message</li>
  *   <li>{@code click}         — recipient clicked a link (may repeat)</li>
  *   <li>{@code spam}          — recipient marked the message as spam</li>
  *   <li>{@code unsubscribed}  — recipient unsubscribed</li>
@@ -111,8 +112,10 @@ public class BrevoWebhookEvent {
 
 	/**
 	 * User-agent string of the mail client — present on {@code opened} and {@code click} events.
+	 * The proxy-open events ({@code proxy_open}, {@code unique_proxy_open}) name it {@code user_agent}.
 	 */
 	@JsonProperty("user-agent")
+	@JsonAlias("user_agent")
 	private String userAgent;
 
 	/** IP address of the recipient — present on {@code opened} and {@code click} events. */
